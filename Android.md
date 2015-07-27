@@ -28,10 +28,10 @@ Once custom tabs have been started, the application has no control. It only rece
 
 For an OAuth flow, this means there is no way to automaticity return to the application once authentication has been successful.
 
-When the OAuth URL is open with a web browser, the application is paused and sent to the background. When the URL is open with Custom tabs, Chrome prevents the application from being evicted by the system while on top of it, by raising its importance to the "foreground" level. This puts the application in a special state, outside the regular Android foreground/background.
+When the OAuth URL is open with a web browser, the application is paused and sent to the background. When the URL is open with custom tabs, Chrome prevents the application from being evicted by the system while on top of it, by raising its importance to the "foreground" level. This puts the application in a special state, outside the regular Android foreground/background.
 
 #Web browser
-An OAuth flow with a web browser very similar to the Chrome custom tabs, except the user sees the full browser interface and knows he is in another application.
+An OAuth flow with a web browser is very similar to the Chrome custom tabs, except the user sees the full browser interface and knows he is in another application.
 
 When the Oauth URL is open with a web browser, the application is paused and sent to the background. For Android users this is a normal flow, applications request other other applications to execute specialised tasks and give back the result.
 
@@ -49,6 +49,10 @@ Using a custom scheme url, at the end of the flow, when a token is provided, the
 
 # Findings
 
-The custom tabs demo is unable to work with a custom scheme return url. The special "foreground" state of the client application prevents makes the Android OS ignore it when the custom scheme is triggered and the Chrome browser does not handle the scheme, so the client can't intercept the token by the GET callback API.
+The custom tabs demo is unable to work with a custom scheme return url. The special "foreground" state of the client application makes the Android OS ignore it when the custom scheme is triggered and the Chrome browser does not handle the scheme, so the client can't intercept the token by the GET callback API.
 
 Web browsers will not work with an HTTP return url as they just load it, making the client application unable to determine the OAuth flow is complete.
+
+# Conclusion
+Chrome custom tabs can be used for OAuth if the auth flow ends with a "success" web page that instructs the users how to return to the application.
+Due to the UI limitations and the possibility no custom tabs exist on the user's device, the web browser OAuth flow is the more reliable solution.
