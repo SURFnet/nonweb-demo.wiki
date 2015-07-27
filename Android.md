@@ -4,7 +4,7 @@ App developers face a choice when a user taps a URL to either launch a web brows
 
 #Investigated area
 
-Given a web Oauth flow, with a user credentials form outside the native android application, what are the effects of choosing WebView, Chrome Custom Tabs or Web Browsers from a security and user interaction point of view.
+Given a web OAuth flow, with a user credentials form outside the native android application, what are the effects of choosing WebView, Chrome custom tabs or web browsers from a security and user interaction point of view.
 
 #WebViews
 
@@ -12,7 +12,7 @@ WebView is a component in the Android framework, part of the application. The de
 
 WebView is separated from any other application. No history, cookies are shared with the WebView. No data is saved once the WebView is destroyed. Every WebView starts with a clean state.
 
-For Oauth purposes WebView offer no security, the app developer can read the user credentials as they are inputed in the login form.
+For OAuth purposes WebView offer no security, the app developer can read the user credentials as they are inputed in the login form.
 
 If the user has an active login session in the web browser, the use of WebViews forces a new login for the native Android application, possibly invalidating the web browser session.
 
@@ -26,16 +26,16 @@ Chrome custom tabs are part of Chrome, a separate application. The content is lo
 
 Once custom tabs have been started, the application has no control. It only receives callbacks with the GET URLS of the Chrome navigation. The developer can start Chrome custom tabs but can not stop it.
 
-For an Ouath flow, this means there is no way to automaticity return to the application once authentication has been successful.
+For an OAuth flow, this means there is no way to automaticity return to the application once authentication has been successful.
 
-When the Oauth URL is open with a web browser, the application is paused and sent to the background. When the URL is open with Custom tabs, Chrome prevents the application from being evicted by the system while on top of it, by raising its importance to the "foreground" level. This puts the application in a special state, outside the regular Android flow and is very important for the Ouath flow.
+When the OAuth URL is open with a web browser, the application is paused and sent to the background. When the URL is open with Custom tabs, Chrome prevents the application from being evicted by the system while on top of it, by raising its importance to the "foreground" level. This puts the application in a special state, outside the regular Android foreground/background.
 
 #Web browser
-An Oauth flow with a web browser very similar to the Chrome custom tabs, except the user sees the full browser interface and knows he is in another application.
+An OAuth flow with a web browser very similar to the Chrome custom tabs, except the user sees the full browser interface and knows he is in another application.
 
 When the Oauth URL is open with a web browser, the application is paused and sent to the background. For Android users this is a normal flow, applications request other other applications to execute specialised tasks and give back the result.
 
-For Oauth the user will see a full flow app -> web browser -> app.
+For OAuth the user will see a full flow app -> web browser -> app.
 
 #Demo application
 
@@ -46,3 +46,9 @@ Due to the fact WebView can't prevent the parent application form intercepting t
 The application uses 2 different client_id, for 2 different redirect url flows. One is a special scheme url, the other a regular http.
 
 Using a custom scheme url, at the end of the flow, when a token is provided, the Android system uses the intent resolver to find what applications can handle the result. If the redirect url matches more than one application, the user is presented with a choice. The applications in the list can not read the data until the user makes a selection. In normal circumstances, only the application  that requested the token can handle the result and Android starts it by default, no input from the user. The only way the demo redirect url can match a second application is if the application deliberately copied the scheme in order to try to be chosen by the user.
+
+# Findings
+
+The custom tabs demo is unable to work with a custom scheme return url. The special "foreground" state of the client application prevents makes the Android OS ignore it when the custom scheme is triggered and the Chrome browser does not handle the scheme, so the client can't intercept the token by the GET callback API.
+
+Web browsers will not work with an HTTP return url as they just load it, making the client application unable to determine the OAuth flow is complete.
