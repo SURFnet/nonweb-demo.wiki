@@ -4,7 +4,7 @@ App developers face a choice when a user taps a URL to either launch a web brows
 
 #Investigated area
 
-Given an web Oauth flow, with a user credentials form outside the native android application, what are the effects of choosing WebView, Chrome Custom Tabs or Web Browsers from a security and user interaction point of view.
+Given a web Oauth flow, with a user credentials form outside the native android application, what are the effects of choosing WebView, Chrome Custom Tabs or Web Browsers from a security and user interaction point of view.
 
 #WebViews
 
