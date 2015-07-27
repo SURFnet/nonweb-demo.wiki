@@ -28,6 +28,15 @@ Once custom tabs have been started, the application has no control. It only rece
 
 For an Ouath flow, this means there is no way to automaticity return to the application once authentication has been successful.
 
+When the Oauth URL is open with a web browser, the application is paused and sent to the background. When the URL is open with Custom tabs, Chrome prevents the application from being evicted by the system while on top of it, by raising its importance to the "foreground" level. This puts the application in a special state, outside the regular Android flow and is very important for the Ouath flow.
+
+#Web browser
+An Oauth flow with a web browser very similar to the Chrome custom tabs, except the user sees the full browser interface and knows he is in another application.
+
+When the Oauth URL is open with a web browser, the application is paused and sent to the background. For Android users this is a normal flow, applications request other other applications to execute specialised tasks and give back the result.
+
+For Oauth the user will see a full flow app -> web browser -> app.
+
 #Demo application
 
 Mobile apps cannot maintain the confidentiality of their client secret. Because of this, mobile apps must use an OAuth flow that does not require a client secret. The storage of the client id is unrelated to the custom tabs or the WebView.
