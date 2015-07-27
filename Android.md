@@ -1,0 +1,39 @@
+#Introduction
+
+App developers face a choice when a user taps a URL to either launch a web browser, or build their own in-app browser using WebViews. Recently Chrome custom tabs API has been added as an option.
+
+#Investigated area
+
+Given an web Oauth flow, with a user credentials form outside the native android application, what are the effects of choosing WebView, Chrome Custom Tabs or Web Browsers from a security and user interaction point of view.
+
+#WebViews
+
+WebView is a component in the Android framework, part of the application. The developer has control over the lifecycle of the WebView, can load, read , create and alter the content, intercept and alter the navigation.
+
+WebView is separated from any other application. No history, cookies are shared with the WebView. No data is saved once the WebView is destroyed. Every WebView starts with a clean state.
+
+For Oauth purposes WebView offer no security, the app developer can read the user credentials as they are inputed in the login form.
+
+If the user has an active login session in the web browser, the use of WebViews forces a new login for the native Android application, possibly invalidating the web browser session.
+
+#Chrome Custom Tabs
+
+Chrome custom tabs are a special case of the launch a browser to handle web content scenario. The Chrome browser in the custom tabs mode has a minimalist look, no navigation bar, no address bar, no tabs. By setting the colour of the toolbar and the back icon asset, the app developer can blend Chrome custom tabs in the overall design, make transitions between native and web content more seamless without having to resort to a WebView.
+
+Chrome custom tabs are the Chrome implementation of the native to web content transition. Other browsers and apps can decide to offer an identical API and the developers are free to choose any custom tabs running on the device. The mechanism of discovering custom tabs applications is based on the Android intent resolver. The application requests from the OS a list of all apps that can handle the URL and have the custom tabs API. The developer can differentiate the apps by package name and if available, select Chrome.
+
+Chrome custom tabs are part of Chrome, a separate application. The content is loaded from a provided URL. It is not possible to create, read or alter the content. The custom tabs are a black box. Any active sessions or cookies are shared with the custom tabs mode. Any logins done in the custom tabs mode remain active in the Chrome browser.
+
+Once custom tabs have been started, the application has no control. It only receives callbacks with the GET URLS of the Chrome navigation. The developer can start Chrome custom tabs but can not stop it.
+
+For an Ouath flow, this means there is no way to automaticity return to the application once authentication has been successful.
+
+#Demo application
+
+Mobile apps cannot maintain the confidentiality of their client secret. Because of this, mobile apps must use an OAuth flow that does not require a client secret. The storage of the client id is unrelated to the custom tabs or the WebView.
+
+Due to the fact WebView can't prevent the parent application form intercepting the user credentials, only the browser and custom tabs are investigated.
+
+The application uses 2 different client_id, for 2 different redirect url flows. One is a special scheme url, the other a regular http.
+
+Using a custom scheme url, at the end of the flow, when a token is provided, the Android system uses the intent resolver to find what applications can handle the result. If the redirect url matches more than one application, the user is presented with a choice. The applications in the list can not read the data until the user makes a selection. In normal circumstances, only the application  that requested the token can handle the result and Android starts it by default, no input from the user. The only way the demo redirect url can match a second application is if the application deliberately copied the scheme in order to try to be chosen by the user.
