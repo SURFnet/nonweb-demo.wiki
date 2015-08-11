@@ -38,3 +38,4 @@ Around September 2016, it will be viable to use the Safari View Controller only.
 
 # Demo application
 In the demo application all three solutions can be tried.
+It can be opened using Xcode 7+
