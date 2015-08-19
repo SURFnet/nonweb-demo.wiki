@@ -1,6 +1,6 @@
 #Introduction
 
-Implementing oAuth2 on Windows and Windows Phone works practically similar like on other platforms: we either use an embedded WebView (x-ms-webview) or we redirect the user to the browser, which, on it's turn, returns us back to the application with either a token or an error message. However, Microsoft has a class to securely handle the oAuth2 authentication using the [WebAuthenticationBroker class](https://msdn.microsoft.com/nl-nl/library/windows.security.authentication.web.webauthenticationbroker.aspx#methods).
+Implementing oAuth2 on Windows and Windows Phone works practically similar like on other platforms: we either use an embedded WebView (x-ms-webview) or we redirect the user to the browser, which, on it's turn, returns us back to the application with either a token or an error message. However, Microsoft has a class to securely handle the oAuth2 authentication using the [WebAuthenticationBroker class](https://msdn.microsoft.com/nl-nl/library/windows/apps/windows.security.authentication.web.webauthenticationbroker.aspx?cs-save-lang=1&cs-lang=javascript).
 
 #Investigated area
 
@@ -26,6 +26,12 @@ One other familiar oAuth flow is by redirecting the user to the devices' browser
 This flow will feel much more familiar for the user; it will also show the address bar, with which the user can verify if the site he or she is visiting, is actually secure.
 
 One drawback of using this method is that, once the user has logged on and the callback url is activated, the user gets a dialog with a warning that the browser wants to open an app and if he or she wants to continue. This dialog is system-triggered and cannot be overridden. This might trigger the user to click 'no' and thus not returning to the app, which won't get the token. Also, as mentioned before, another application might register the same protocol name, resulting in the earlier mentioned dialog in which the user has to select an app to open.
+
+#WebAuthenticationBroker
+
+Microsoft's [WebAuthenticationBroker](https://msdn.microsoft.com/nl-nl/library/windows/apps/windows.security.authentication.web.webauthenticationbroker.aspx?cs-save-lang=1&cs-lang=javascript) is a class to handle SSO (Single Sign On) is a class specifically designed to handle these kinds of scenarios. When supplied with the URL, it will open a dialog which immediately feels trusted by the user, since it's the same dialog Windows uses to log securely into it's own services like Outlook, Xbox Live etc. Once the user has finished logging on (or cancelled), the site calls a callback-URL which is unique for the app (for example: ms-app://s-1-15-2-1668544952-1132098162-3287153653-926875653-937996570-661899771-2544785182/). This URL is retrieved when the app is running and calling `Windows.Security.Authentication.Web.WebAuthenticationBroker.getCurrentApplicationCallbackUri().absoluteUri`
+
+
 
 #Demo application
 
