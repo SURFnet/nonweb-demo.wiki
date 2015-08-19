@@ -15,11 +15,17 @@ much like on Android and iOS, a Windows app can register a protocol which acts l
 
 the [x-ms-webview](https://msdn.microsoft.com/en-us/library/windows/apps/dn301831.aspx) is an element in Windows RT which acts like a mini-browser inside an app.It can display HTML content from embedded data but also show external content from websites. Much like on other platforms, the x-ms-webview triggers events which the app developer can respond to.
 
-The x-ms-webview is one of the least secure methods for oAuth; the user has no way of telling if the site he / she is visiting is secure, and because the x-ms-webview is embedded inside an app, an app developer can potentially read the entered credentials once the user presses 'login', since that will trigger an event where the developer can respond to.
+The x-ms-webview is one of the least secure methods for oAuth; the user has no way of telling if the site he / she is visiting is secure because of the absence of the address bar (or the possibility of a faked address bar in case of a malicious app developer) and because the x-ms-webview is embedded inside an app, an app developer can potentially read the entered credentials once the user presses 'login', since that will trigger an event where the developer can respond to.
 
 One other drawback of using the x-ms-webview is that it uses the aforementioned 'Protocol' to return to the app, which has it's own drawbacks and potential security risks.
 
 #Web browser
+
+One other familiar oAuth flow is by redirecting the user to the devices' browser, authenticate and redirects the user back to the application using the callback which was defined as the previous mentioned 'protocol'.
+
+This flow will feel much more familiar for the user; it will also show the address bar, with which the user can verify if the site he or she is visiting, is actually secure.
+
+One drawback of using this method is that, once the user has logged on and the callback url is activated, the user gets a dialog with a warning that the browser wants to open an app and if he or she wants to continue. This dialog is system-triggered and cannot be overridden. This might trigger the user to click 'no' and thus not returning to the app, which won't get the token. Also, as mentioned before, another application might register the same protocol name, resulting in the earlier mentioned dialog in which the user has to select an app to open.
 
 #Demo application
 
