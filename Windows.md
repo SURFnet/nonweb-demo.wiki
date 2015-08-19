@@ -5,7 +5,7 @@ Implementing oAuth2 on Windows and Windows Phone works practically similar like 
 #Investigated area
 
 Besides the aforementioned methods of WebView and Browser, we investigated the WebAuthenticationBroker class.
-Also, we investigated if there is a difference in implementation between WinJS and / or C# for both Windows / Windows Surface and Windows Phone. All tests are done in WinJS (because previous expertise).
+Also, we investigated if there is a difference in implementation between JavaScript/WinJS and / or C# for both Windows / Windows Surface and Windows Phone. All tests are done in JavaScript/WinJS.
 
 #protocol
 
@@ -29,11 +29,21 @@ One drawback of using this method is that, once the user has logged on and the c
 
 #WebAuthenticationBroker
 
-Microsoft's [WebAuthenticationBroker](https://msdn.microsoft.com/nl-nl/library/windows/apps/windows.security.authentication.web.webauthenticationbroker.aspx?cs-save-lang=1&cs-lang=javascript) is a class to handle SSO (Single Sign On) is a class specifically designed to handle these kinds of scenarios. When supplied with the URL, it will open a dialog which immediately feels trusted by the user, since it's the same dialog Windows uses to log securely into it's own services like Outlook, Xbox Live etc. Once the user has finished logging on (or cancelled), the site calls a callback-URL which is unique for the app (for example: ms-app://s-1-15-2-1668544952-1132098162-3287153653-926875653-937996570-661899771-2544785182/). This URL is retrieved when the app is running and calling `Windows.Security.Authentication.Web.WebAuthenticationBroker.getCurrentApplicationCallbackUri().absoluteUri`
+Microsoft's [WebAuthenticationBroker](https://msdn.microsoft.com/nl-nl/library/windows/apps/windows.security.authentication.web.webauthenticationbroker.aspx?cs-save-lang=1&cs-lang=javascript) is a class to handle SSO (Single Sign On) is a class specifically designed to handle these kinds of scenarios. When supplied with the URL and called the corresponding method, the system will open a dialog which immediately feels trusted by the user, since it's the same dialog Windows uses to log securely into it's own services like Outlook, Xbox Live etc. Once the user has finished logging on (or cancelled), the site calls a callback-URL which is unique for the app (for example: _ms-app://s-1-15-2-1668544952-1132098162-3287153653-926875653-937996570-661899771-2544785182/_). This URL is retrieved when the app is running and calling:
+`Windows.Security.Authentication.Web.WebAuthenticationBroker.getCurrentApplicationCallbackUri().absoluteUri`
+this URL is unique for that application; another application will not have the same app URL, and therefore cannot be intercepted. Also, because the dialog is a system dialog, it becomes modal and puts the app in a 'suspended' state. an app developer no longer has control over the contents and is not able to read / manipulate the data entered by the user.
 
+On Windows 8, Windows 10 and Windows (RT) Tablets, when calling the **Windows.Security.Authentication.Web.WebAuthenticationBroker.AuthenticateAsync()**, the result will return in a either a success or failed callback (and returning the success result or reason of failure). 
 
+On Windows Phone 8.1, the implementation is slightly different.
+Instead of calling the same method like on Windows, the developer needs to call **Windows.Security.Authentication.Web.WebAuthenticationBroker.authenticateAndContinue()**. This will place the app in the background and launch the system dialog separately. Once the user is finished, the app is reactivated and will, in it's supplied activated arguments (which gets passed along by the system), mark that is was relaunched by the WebAuthenticationBroker, along with the supplied responseStatus and responseData which may hold the token.
+
+(reason because it is slightly different is because of the fact that a Windows Phone is a low-memory device. To avoid running out of memory, the app is therefore suspended and relaunched afterwards.)
 
 #Demo application
+The demo application handles all three above mentioned scenarios. The demo is written in JavaScript / WinJS and can be opened and run using [Microsoft Visual Studio Express 2013 for Windows](https://www.microsoft.com/en-us/download/details.aspx?id=44914).
+
+Because of the way Microsoft supports C#, Visual Basic, C++ and JavaScript for its own classes to support similar style code, the code in the demo application can easily be converted to C# or Visual Basic.
 
 #Findings
 
