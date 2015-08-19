@@ -47,4 +47,10 @@ Because of the way Microsoft supports C#, Visual Basic, C++ and JavaScript for i
 
 #Findings
 
+The WebView proved to be the most unsafe approach; a malicious developer is able to obfuscate the url and even intercept the username / password. 
+Opening a Web Browser is more more secure; the malicious App Developer has no access to the entered credentials, and only another app that has registered the same protocol name could intercept the response.
+One possible way to prevent this, is to afterwards authenticate the token in the original app by calling an API endpoint on the server, however this still keeps the problem of the dialogs and System warning to open an application.
+Microsofts' WebAuthenticationBroker seems the most secure of all; not only is it easy to implement (regardless of the language you've written your code in) it also provides a safe environment for the user.
+
 # Conclusion
+For Windows 8 / 8.1, Windows 10 and Windows Phone, the best way to handle oAuth authentication is to use the WebAuthenticationBroker class. It's feels most safe to the user, has less dialogs where a user has to make a decision, and so far we were not able to create a scenario where we were able to intercept any information outside our own application.
