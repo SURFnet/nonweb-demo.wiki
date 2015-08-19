@@ -53,4 +53,5 @@ One possible way to prevent this, is to afterwards authenticate the token in the
 Microsofts' WebAuthenticationBroker seems the most secure of all; not only is it easy to implement (regardless of the language you've written your code in) it also provides a safe environment for the user.
 
 # Conclusion
-For Windows 8 / 8.1, Windows 10 and Windows Phone, the best way to handle oAuth authentication is to use the WebAuthenticationBroker class. It's feels most safe to the user, has less dialogs where a user has to make a decision, and so far we were not able to create a scenario where we were able to intercept any information outside our own application.
+For Windows 8 / 8.1, Windows 10 and Windows Phone, the best way to handle oAuth authentication seems to be the WebAuthenticationBroker class. It's feels most safe to the user, has less dialogs where a user has to make a decision, and so far we were not able to create a scenario where we were able to intercept any information outside our own application.
+As second option the Web Browser option would be recommended, providing there is a way to validate the token afterwards to make sure it has not been intercepted by a malicious app.
