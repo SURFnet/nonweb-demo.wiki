@@ -1,1 +1,33 @@
-TODO: info about oAuth2 for OSX here
+#Introduction
+
+On OS X, OAuth authentication practically goes in the same way as on other devices; we either 'embed' a WebView or, open a browser to handle the login and return us back to the application once login has completed.
+Unlike on Windows, there does not seem to be another option in the form like the Windows' WebAuthenticationBroker class. This leaves us only to the two aforementioned methods, which I will describe below and also my findings of these.
+
+
+### In-app login using a WebView
+Because iOS and OS X share practically the same codebase, most of the iOS components are also available on OS X (be it with a slightly different namespace).
+On OS X, the **WebKit** framework has a component called **WebView**. Just like on iOS, the **WebView** can load web pages with an URL, or show HTML-rich content. 
+For handling the authentication, the app will open a window with a **WebView** component and will load the authentication URL.
+Once the user completes the login, the **WebView** will try to 'load' a predefined **URLScheme** which the app will respond too, and can handle accordingly
+like retrieving the access token and continue the apps' functionality. 
+
+### Login using a browser
+The other familiar oAuth flow is by opening the authentication URL in the default installed browser. This flow will feel much more familiar for the user; it will also show the address bar,  with which the user can verify if the site he or she is visiting, 
+is actually secure. Just as in the **WebView**, once login is complete the app will respond to the **URLScheme** and continue there.
+
+### Comparison
+Both WebView and Browser offer the same functionality since they look so much alike but both have their pro's and cons.
+for **WebView**
+Pro: In-App view; no other application is launched and the user stays inside the App's environment for authentication
+Con: The user can't verify if the site he or she is visiting, is secure because of the absence of an address bar
+
+for **Browser**
+Pro: It will open the user's default browser, in which the user can validate if the site he or she is visiting, is secure by looking at the address bar
+Con: Another application is opened, forcing the user to leave the app and continue in the browser until verification is done
+
+# Conclusion
+Considering the flow, I would recommend using the WebView for authentication, based on the fact that the user will stay in the app all the time giving a much smoother login-flow.
+
+# Demo application
+The Demo Application displays both methods, and can be opened in the recently released Xcode7 and will run on OS X 10.10+
+
