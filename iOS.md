@@ -33,7 +33,7 @@ Qua user experience, the best option right now is the Safari View Controller. By
 
 # Conclusion
 Currently, the only option is using the WebView, because the Apple Safari-to-log-in ban and iOS 9 not being released yet.
-Around September 2016, about one year after iOS9 adoption,it will be viable to use the Safari View Controller only since most users will be upgraded to iOS9 by then. Until then the option is to either use the WebView alone, or use both (iOS 9 uses Safari View Controller, iOS 8 and below use the WebView).
+Around September 2016, approximately one year after iOS9's release, it will be viable to use the Safari View Controller only since most users will be upgraded to iOS9 by then. Until then the option is to either use the WebView alone, or use both (iOS 9 uses Safari View Controller, iOS 8 and below use the WebView).
 
 
 # Demo application
