@@ -3,6 +3,8 @@
 On OS X, OAuth authentication practically goes in the same way as on other devices; we either 'embed' a WebView or, open a browser to handle the login and return us back to the application once login has completed.
 Unlike on Windows, there does not seem to be another option in the form like the Windows' WebAuthenticationBroker class. This leaves us only to the two aforementioned methods, which I will describe below and also my findings of these.
 
+### General information ###
+On OS X (and this also applies for iOS), when using both the WebView ór Browser authentication, the app registers a so-called **URL Scheme** (for example: sfoauth://) and additionally a **URL Identifier** (like sf4dca00da67c692296690e90c50c96b79). When, for example, Safari or a UIWebView tries to open an url which contains sfoauth:// , it will open the app, which, in turn, should check for a URL Identifier to determine it's validity and / or action. (to put it simply: in theory the URL Identifier could also contain an action, like: sfoauth://openpage or sfoauth://logout with additional parameters which an app can use to do a specific action (when being programmed to do so, ofcourse)).
 
 ### In-app login using a WebView
 Because iOS and OS X share practically the same codebase, most of the iOS components are also available on OS X (be it with a slightly different namespace).
@@ -30,4 +32,3 @@ Considering the flow, I would recommend using the WebView for authentication, ba
 
 # Demo application
 The Demo Application displays both methods, and can be opened in the recently released Xcode7 and will run on OS X 10.10+
-
