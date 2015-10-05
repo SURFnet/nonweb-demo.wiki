@@ -16,7 +16,7 @@ like retrieving the access token and continue the apps' functionality.
 
 ### Login using a browser
 The other familiar oAuth flow is by opening the authentication URL in the default installed browser. This flow will feel much more familiar for the user; it will also show the address bar,  with which the user can verify if the site he or she is visiting, 
-is actually secure. Just as in the **WebView**, once login is complete the app will respond to the **URLScheme** and continue there.
+is actually secure. Just as in the **WebView**, once login is complete the app will respond to the **URLScheme** and continue there. Another possibility with the Browser-approach is that the user may be prompted to save his password, or auto-fill it for him/her. The way passwords are then stored (either locally or 'in the cloud') is managed by the corresponding browser and service (iCloud Keychain for Apple's Safari, Google's Smart Lock for Chrome and 'Sync' for Firefox). The question to 'save password' cannot be disabled by the app.
 
 ### Comparison
 Both WebView and Browser offer the same functionality since they look so much alike but both have their pro's and cons.
