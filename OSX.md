@@ -8,12 +8,13 @@ On OS X (and this also applies for iOS), when using both the WebView ór Browser
 Just as in Windows, a URL Scheme is not bound to one app; multiple apps can register the same URL Scheme and which app will be launched when the URL scheme is identified is unknown. According to Apple's documentation: "**Note: If more than one third-party app registers to handle the same URL scheme, there is currently no process for determining which app will be given that scheme.**"; this means the user won't be presented with a dialog in which he or she can select the appropriate app. Studies indicate, however, that the first app that uses the URL Scheme that is installed, will always be launched but this may not always be the case (as mentioned in the documentation from Apple).
 For more info about registering and handling URL Schemes, see 
 [https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html](https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html#//apple_ref/doc/uid/TP40007072-CH6-SW1)
+
 ### In-app login using a WebView
 Because iOS and OS X share practically the same codebase, most of the iOS components are also available on OS X (be it with a slightly different namespace).
 On OS X, the **WebKit** framework has a component called **WebView**. Just like on iOS, the **WebView** can load web pages with an URL, or show HTML-rich content. 
 For handling the authentication, the app will open a window with a **WebView** component and will load the authentication URL.
-Once the user completes the login, the **WebView** will try to 'load' a predefined **URLScheme** which the app will respond too, and can handle accordingly
-like retrieving the access token and continue the apps' functionality. 
+Once the user completes the login, the **WebView** will try to 'load' a predefined **URLScheme** which the app will respond too, and can handle accordingly like retrieving the access token and continue the apps' functionality. 
+Although the WebView is part of the application, it is not possible to use a WebView without a registered URL Scheme to try to intercept the request; the OS will detect that the URL to be opened (for example sfoauth://) is not part of the default URL schemes (like http, https etc) and will prompt the user with a dialog that this URL can not be opened. this happens before navigation, meaning that the app can not intercept the URL and handle accordingly.
 
 ### Login using a browser
 The other familiar oAuth flow is by opening the authentication URL in the default installed browser. This flow will feel much more familiar for the user; it will also show the address bar,  with which the user can verify if the site he or she is visiting, 
