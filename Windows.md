@@ -17,7 +17,7 @@ the [x-ms-webview](https://msdn.microsoft.com/en-us/library/windows/apps/dn30183
 
 The x-ms-webview is one of the least secure methods for oAuth; the user has no way of telling if the site he / she is visiting is secure because of the absence of the address bar (or the possibility of a faked address bar in case of a malicious app developer) and because the x-ms-webview is embedded inside an app, an app developer can potentially read the entered credentials once the user presses 'login', since that will trigger an event where the developer can respond to.
 
-One other drawback of using the x-ms-webview is that it uses the aforementioned 'Protocol' to return to the app, which has it's own drawbacks and potential security risks.
+One other drawback of using the x-ms-webview is that it uses the aforementioned 'Protocol' to return to the app, which has it's own drawbacks and potential security risks. It is not possible to use a x-ms-webview without a protocol to return to; the OS detects that the url that is being opened is not part of the default protocols (like http, https, mailto) and will trigger a dialog, saying that this url cannot be opened. this happens before navigation, meaning that the app that contains the x-ms-webview cannot intercept the request.
 
 #Web browser
 
