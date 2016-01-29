@@ -63,6 +63,11 @@ The same goes for URL Callback hijacking: On Windows, there is no system to dete
 
 One possible solution, but this would also require changes on the server, is that the application uses an id only known to the application and the server, with which the application can use to encode the received token and use this encoded token (possibly in combination with additional HTTP-headers) Even this approach would not be 100% safe, since this ID could be reverse-engineered in native apps (although, ofcourse, you could also encrypt this id inside the application before shipping the application, but, reverse-engineering could still reveal this id).
 
+# Is it possible to install malicious software that captures the URL from your browser?
+Although not commonly found, it seems there is a possibility to write code that intercepts the browser's URL. [http://www.codeproject.com/Articles/204929/Getting-current-browser-URL-with-VB-NET](http://www.codeproject.com/Articles/204929/Getting-current-browser-URL-with-VB-NET)
+This is, however, an old article and may be obsolete, but it shows that the possibility is there.
+How this can and will work in practice, however, is unknown. It would require more in-depth investigation to determine how to do it, however that is beyond the scope of the demo. In short: Even without an sniffer (like [Charles Proxy](https://www.charlesproxy.com) ) the chance is real that this is possible by malicious code. 
+
 # Conclusion
 For Windows 8 / 8.1, Windows 10 and Windows Phone, the best way to handle oAuth authentication seems to be the WebAuthenticationBroker class. It feels most safe to the user, has less dialogs where a user has to make a decision, and so far we were not able to create a scenario where we were able to intercept any information outside our own application.
 As second option the Web Browser option would be recommended, providing there is a way to validate the token afterwards to make sure it has not been intercepted by a malicious app.
