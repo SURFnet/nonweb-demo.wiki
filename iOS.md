@@ -31,6 +31,19 @@ The WebView is also [more vulnerable to attacks](http://blog.ioactive.com/2014/0
 However, lots of these threats have been patched since, and Apple was confident enough to disallow using the Safari browser for authentication. Their reasoning was that it unnecessarily opens another app, which does deteriorate the user experience.
 Qua user experience, the best option right now is the Safari View Controller. By not leaving the app, and being the fastest option, the ability to start hidden, access to saved credentials it is no match to either Safari or the WebView.
 
+# Can we prevent URL / URL Scheme hijacking?
+When investigating on how to prevent URL hijacking (i.e. another application or sniffer detects the URL your application queries for a token) then there is not much you can do on the app side to completely prevent this. One option, though, is to send additional HTTP Headers with the request which can contain additional information such, for example: 'X-APPLICATION-ID' : '768698ACDxXZ which the server could verify to make sure that the calling app is indeed the authorized application. Unfortunately, this also isn't 100% water tight, since the smarter hacker would also intercept these
+headers and send them along as well.
+
+The same goes for URL Callback hijacking: On iOS, there is no system to determine which application is linked to the registered URL Scheme, otherwise your
+app could check if there is more then one application registered for the same protocol and warn the user. Unfortunately, no such check exists at the moment.
+Apple's documentation states this as well: "**Note: If more than one third-party app registers to handle the same URL scheme, there is currently no process for determining which app will be given that scheme.**"
+See [https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html](https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html)
+
+For more information about this topic, see also [http://erik.io/blog/2014/04/14/phishing-out-ios-url-schemes/](http://erik.io/blog/2014/04/14/phishing-out-ios-url-schemes/) for a more in-depth explanation.
+
+One possible solution, but this would also require changes on the server, is that the application uses an id only known to the application and the server, with which the application can use to encode the received token and use this encoded token (possibly in combination with additional HTTP-headers)
+
 # Conclusion
 Currently, the only option is using the WebView, because the Apple Safari-to-log-in ban and iOS 9 not being released yet.
 Around September 2016, approximately one year after iOS9's release, it will be viable to use the Safari View Controller only since most users will be upgraded to iOS9 by then. Until then the option is to either use the WebView alone, or use both (iOS 9 uses Safari View Controller, iOS 8 and below use the WebView).
