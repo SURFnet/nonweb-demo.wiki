@@ -46,6 +46,9 @@ For more information about this topic, see also [http://erik.io/blog/2014/04/14/
 
 One possible solution, but this would also require changes on the server, is that the application uses an id only known to the application and the server, with which the application can use to encode the received token and use this encoded token (possibly in combination with additional HTTP-headers)
 
+For iOS9+ however, there is a way to securely redirect the user back to your app with **Universal Links** (see [https://developer.apple.com/library/ios/documentation/General/Conceptual/AppSearch/UniversalLinks.html](https://developer.apple.com/library/ios/documentation/General/Conceptual/AppSearch/UniversalLinks.html).
+In short, with Universal Links you place a .json-file on the root of your website, which contains the unique AppID and the links that, when the browser tries to open, will open your app. In your app's .plist-file, you set the associated domain(s) where iOS can retrieve that json file from. Since the app has a unique ID that can NEVER be used by another app, and since iOS will match the app's ID against the appId in the website's .json-file.
+
 # Conclusion
 Currently, the only option is using the WebView, because the Apple Safari-to-log-in ban and iOS 9 not being released yet.
 Around September 2016, approximately one year after iOS9's release, it will be viable to use the Safari View Controller only since most users will be upgraded to iOS9 by then. Until then the option is to either use the WebView alone, or use both (iOS 9 uses Safari View Controller, iOS 8 and below use the WebView).
