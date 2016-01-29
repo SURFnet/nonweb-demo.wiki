@@ -55,6 +55,14 @@ Opening a Web Browser is more more secure; the malicious App Developer has no ac
 One possible way to prevent this, is to afterwards authenticate the token in the original app by calling an API endpoint on the server, however this still keeps the problem of the dialogs and System warning to open an application.
 Microsofts' WebAuthenticationBroker seems the most secure of all; not only is it easy to implement (regardless of the language you've written your code in) it also provides a safe environment for the user.
 
+# Can we prevent URL hijacking?
+When investigating on how to prevent URL hijacking (i.e. another application or sniffer detects the URL your application queries for a token), there is not much you can do on the app side to completely prevent this. One option to make it more difficult though, is to send additional HTTP Headers with the request which can contain additional information such, for example: 'X-APPLICATION-ID' : '38a04497afc' which the server could verify to make sure that the calling app is indeed the authorized application. Unfortunately, this also isn't 100% water tight, since the smarter hacker would also intercept these
+headers and send them along as well.
+
+The same goes for URL Callback hijacking: On Windows, there is no system to determine which application is linked to the registered protocol, otherwise your app could check if there is more then one application registered for the same protocol and warn the user. Unfortunately, no such check exists at the moment.
+
+One possible solution, but this would also require changes on the server, is that the application uses an id only known to the application and the server, with which the application can use to encode the received token and use this encoded token (possibly in combination with additional HTTP-headers) Even this approach would not be 100% safe, since this ID could be reverse-engineered in native apps (although, ofcourse, you could also encrypt this id inside the application before shipping the application, but, reverse-engineering could still reveal this id).
+
 # Conclusion
 For Windows 8 / 8.1, Windows 10 and Windows Phone, the best way to handle oAuth authentication seems to be the WebAuthenticationBroker class. It feels most safe to the user, has less dialogs where a user has to make a decision, and so far we were not able to create a scenario where we were able to intercept any information outside our own application.
 As second option the Web Browser option would be recommended, providing there is a way to validate the token afterwards to make sure it has not been intercepted by a malicious app.
