@@ -15,6 +15,8 @@ The application will receive this trigger, and will give the resulting access to
 This solution is quite similar to the WebView flow. Instead of having an in-app component, we make use of the Safari browser, which is installed together with the operating system on each iOS device. We can make requests to this browser to open and show a page.
 The redirect URL triggers are valid here as well, and the application will be opened as soon as Safari navigates to URL which we have set. From here the framework will return the access token to the component which has requested the login.
 
+**NOTE:** In the past, there has been reports that Apple might reject apps that take the user outside the app to the Safari Browser to log on, and then redirecting back to the app. when targeting iOS < 9.0 (where you can not use the Safari View Controller) this is something to be aware of. For more info regarding this topic, see also [https://medium.com/@rrridges/when-security-conflicts-with-ux-who-wins-70ff0402991e#.d5vkp8ept](https://medium.com/@rrridges/when-security-conflicts-with-ux-who-wins-70ff0402991e#.d5vkp8ept)
+
 ### Safari View Controller
 This is the option, which has not been released yet to the public. It works just like Safari, but does not make the user leave the app (like a hybrid between the previous 2 options). So the question is, why is it better? Here are a few reasons:
 * Read-only URL bar: The user can see from the URL that he is not being lead to a scam / phishing site
