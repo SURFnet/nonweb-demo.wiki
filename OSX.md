@@ -29,6 +29,18 @@ Con: The user can't verify if the site he or she is visiting, is secure because 
 for **Browser**
 Pro: It will open the user's default browser, in which the user can validate if the site he or she is visiting, is secure by looking at the address bar
 Con: Another application is opened, forcing the user to leave the app and continue in the browser until verification is done
+# Can we prevent URL / URL Scheme hijacking?
+When investigating on how to prevent URL hijacking (i.e. another application or sniffer detects the URL your application queries for a token) then there is not much you can do on the app side to completely prevent this. One option, though, is to send additional HTTP Headers with the request which can contain additional information such, for example: 'X-APPLICATION-ID' : '768698ACDxXZ which the server could verify to make sure that the calling app is indeed the authorized application. Unfortunately, this also isn't 100% water tight, since the smarter hacker would also intercept these
+headers and send them along as well.
+
+The same goes for URL Callback hijacking: On OSX (which uses the same URL Scheme as for iOS), there is no system to determine which application is linked to the registered URL Scheme, otherwise your
+app could check if there is more then one application registered for the same protocol and warn the user. Unfortunately, no such check exists at the moment.
+Apple's documentation states this as well: "**Note: If more than one third-party app registers to handle the same URL scheme, there is currently no process for determining which app will be given that scheme.**"
+See [https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html](https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/Inter-AppCommunication/Inter-AppCommunication.html)
+
+For more information about this topic, see also [http://erik.io/blog/2014/04/14/phishing-out-ios-url-schemes/](http://erik.io/blog/2014/04/14/phishing-out-ios-url-schemes/) for a more in-depth explanation.
+
+One possible solution, but this would also require changes on the server, is that the application uses an id only known to the application and the server, with which the application can use to encode the received token and use this encoded token (possibly in combination with additional HTTP-headers)
 
 # Conclusion
 Considering the flow, I would recommend using the WebView for authentication, based on the fact that the user will stay in the app all the time giving a much smoother login-flow.
