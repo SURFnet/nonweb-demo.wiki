@@ -5,7 +5,7 @@ This demo shows for each platform how to implement an oAuth authentication, whic
 The table below shows for each platform and method if they are potentially vulnerable to URL Hijacking, i.e. another application registering the same URL Scheme or Protocol to intercept the callback.
 The table's purpose is to show in one overview all the possibilities (and if they are vulnerable to URL Scheme duplication) per platform.
 
-|   |Vulnerable|
+|   |Possible|
 |---|---|
 |**Windows**|   |
 |WebView (protocol)|Y|   |
