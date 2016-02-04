@@ -13,9 +13,9 @@ The table's purpose is to show in one overview all the possibilities (and if the
 |WebAuthenticationBroker|N|
 ||&nbsp;|   |
 |**Android**||
-|Web Browser (URL Scheme)|Y|
+|Web Browser (URL scheme)|Y|
 |WebView (Navigation callbacks)|N|
-|Chrome Custom Tabs (Navigation callbacks)|N|
+|Chrome Custom Tabs (URL scheme)|Y|
 ||&nbsp;|   |
 |**iOS**||
 |Safari View Controller (URL Scheme)|Y|
