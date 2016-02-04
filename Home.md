@@ -14,7 +14,8 @@ The table's purpose is to show in one overview all the possibilities (and if the
 ||&nbsp;|   |
 |**Android**||
 |Web Browser (URL Scheme)|Y|
-|Chrome Tabs (URL Scheme)|Y|
+|WebView (Navigation callbacks)|N|
+|Chrome Custom Tabs (Navigation callbacks)|N|
 ||&nbsp;|   |
 |**iOS**||
 |Safari View Controller (URL Scheme)|Y|
